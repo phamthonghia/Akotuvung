@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AkoTừVựng - App Học Tiếng Trung</title>
+  <style>
+    :root {
+      --bg: #f2f4f8;
+      --card: #ffffff;
+      --primary: #d92d20;
+      --primary-soft: #fef2f2;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 76px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--card);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar-title { font-size: 18px; font-weight: 700; }
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .content { padding: 16px; flex: 1; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .flashcard {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 6px 20px rgba(17,24,39,0.06);
+      text-align: center;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .hanzi { font-size: 56px; font-weight: 800; line-height: 1.2; margin: 8px 0; }
+    .pinyin { font-size: 22px; color: var(--primary); font-weight: 600; margin-bottom: 8px; }
+    .meaning { font-size: 22px; font-weight: 700; margin-bottom: 18px; }
+    .example-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .example-box.show { display: block; }
+    .ex-hz { font-size: 18px; font-weight: 600; }
+    .ex-py { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .ex-vi { font-size: 15px; margin-top: 6px; font-weight: 500; }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-light { background: #e5e7eb; color: var(--text); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-full { width: 100%; background: #111827; color: #fff; }
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .word-item {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(17,24,39,0.04);
+      cursor: pointer;
+    }
+    .word-hz { font-size: 26px; font-weight: 700; }
+    .word-sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .word-vi { font-size: 16px; font-weight: 600; text-align: right; }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .quiz-opt.ok { background: #dcfce7; border-color: var(--ok); color: var(--ok); }
+    .quiz-opt.err { background: #fee2e2; border-color: var(--primary); color: var(--primary); }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 64px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 20;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--primary); }
+    .nav-icon { font-size: 18px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="topbar-title">AkoTừVựng</div>
+      <div class="badge">HSK 1</div>
+    </div>
+
+    <div class="content">
+      <section id="screen-study" class="screen active">
+        <div class="flashcard">
+          <div class="meta-row">
+            <span id="study-count">0 / 0</span>
+            <span id="study-pos"></span>
+          </div>
+          <div class="hanzi" id="study-hanzi">...</div>
+          <div class="pinyin" id="study-pinyin">...</div>
+          <div class="meaning" id="study-meaning">Đang tải...</div>
+
+          <div class="example-box" id="study-example">
+            <div class="ex-hz" id="ex-hanzi"></div>
+            <div class="ex-py" id="ex-pinyin"></div>
+            <div class="ex-vi" id="ex-vi"></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-light" onclick="prevCard()">← Từ trước</button>
+            <button class="btn btn-primary" onclick="nextCard()">Từ sau →</button>
+          </div>
+          <button class="btn btn-full" onclick="toggleExample()">Xem / Ẩn câu ví dụ</button>
+        </div>
+      </section>
+
+      <section id="screen-list" class="screen">
+        <input id="search" class="search-input" type="search" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa tiếng Việt..." oninput="renderList()" />
+        <div id="word-list"></div>
+      </section>
+
+      <section id="screen-quiz" class="screen">
+        <div class="flashcard" style="text-align:left;">
+          <div class="meta-row">
+            <span>Trắc nghiệm nhanh</span>
+            <span id="quiz-score">Điểm: 0</span>
+          </div>
+          <div style="font-size:14px;color:var(--muted);">Chọn nghĩa đúng cho từ:</div>
+          <div class="hanzi" style="text-align:center;" id="quiz-hanzi">...</div>
+          <div class="pinyin" style="text-align:center;margin-bottom:16px;" id="quiz-pinyin">...</div>
+          <div id="quiz-options"></div>
+          <button class="btn btn-full" style="margin-top:8px;" onclick="loadQuiz()">Câu hỏi mới</button>
+        </div>
+      </section>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-target="screen-study" onclick="switchTab(this)">
+        <span class="nav-icon">🃏</span>
+        <span>Học thẻ</span>
+      </button>
+      <button class="nav-btn" data-target="screen-list" onclick="switchTab(this)">
+        <span class="nav-icon">📚</span>
+        <span>Từ vựng</span>
+      </button>
+      <button class="nav-btn" data-target="screen-quiz" onclick="switchTab(this)">
+        <span class="nav-icon">✍️</span>
+        <span>Luyện tập</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    let words = [];
+    let idx = 0;
+    let score = 0;
+    let quizAnswered = false;
+
+    fetch('../../../assets/data/hsk1_sample.json')
+      .then(r => r.json())
+      .then(data => {
+        words = Array.isArray(data) ? data : [];
+        renderCard();
+        renderList();
+        loadQuiz();
+      })
+      .catch(() => {
+        document.getElementById('study-meaning').textContent = 'Không tải được dữ liệu từ vựng';
+      });
+
+    function switchTab(btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+    }
+
+    function renderCard() {
+      if (!words.length) return;
+      const w = words[idx];
+      document.getElementById('study-count').textContent = `Từ ${idx + 1} / ${words.length}`;
+      document.getElementById('study-pos').textContent = w.pos || '';
+      document.getElementById('study-hanzi').textContent = w.hanzi;
+      document.getElementById('study-pinyin').textContent = w.pinyin;
+      document.getElementById('study-meaning').textContent = w.meaning_vi;
+      document.getElementById('ex-hanzi').textContent = w.example_hanzi || '';
+      document.getElementById('ex-pinyin').textContent = w.example_pinyin || '';
+      document.getElementById('ex-vi').textContent = w.example_vi || '';
+      document.getElementById('study-example').classList.remove('show');
+    }
+
+    function prevCard() {
+      if (!words.length) return;
+      idx = (idx - 1 + words.length) % words.length;
+      renderCard();
+    }
+
+    function nextCard() {
+      if (!words.length) return;
+      idx = (idx + 1) % words.length;
+      renderCard();
+    }
+
+    function toggleExample() {
+      document.getElementById('study-example').classList.toggle('show');
+    }
+
+    function renderList() {
+      const q = (document.getElementById('search').value || '').trim().toLowerCase();
+      const box = document.getElementById('word-list');
+      const filtered = words.filter(w =>
+        (w.hanzi || '').toLowerCase().includes(q) ||
+        (w.pinyin || '').toLowerCase().includes(q) ||
+        (w.meaning_vi || '').toLowerCase().includes(q)
+      );
+      box.innerHTML = filtered.map(w => {
+        const realIdx = words.indexOf(w);
+        return `
+          <div class="word-item" onclick="openWordInStudy(${realIdx})">
+            <div>
+              <div class="word-hz">${w.hanzi}</div>
+              <div class="word-sub">${w.pinyin} · ${w.pos || ''}</div>
+            </div>
+            <div class="word-vi">${w.meaning_vi}</div>
+          </div>
+        `;
+      }).join('') || '<div class="word-sub">Không tìm thấy từ phù hợp.</div>';
+    }
+
+    function openWordInStudy(realIdx) {
+      idx = realIdx;
+      renderCard();
+      const studyBtn = document.querySelector('.nav-btn[data-target="screen-study"]');
+      switchTab(studyBtn);
+    }
+
+    function loadQuiz() {
+      if (words.length < 2) return;
+      quizAnswered = false;
+      const target = words[Math.floor(Math.random() * words.length)];
+      const others = words.filter(w => w !== target).sort(() => Math.random() - 0.5).slice(0, 3);
+      const options = [target, ...others].sort(() => Math.random() - 0.5);
+
+      document.getElementById('quiz-hanzi').textContent = target.hanzi;
+      document.getElementById('quiz-pinyin').textContent = target.pinyin;
+
+      const optBox = document.getElementById('quiz-options');
+      optBox.innerHTML = '';
+      options.forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'quiz-opt';
+        b.textContent = opt.meaning_vi;
+        b.onclick = () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          if (opt === target) {
+            b.classList.add('ok');
+            score += 10;
+            document.getElementById('quiz-score').textContent = `Điểm: ${score}`;
+          } else {
+            b.classList.add('err');
+          }
+        };
+        optBox.appendChild(b);
+      });
+    }
+  </script>
+</body>
+</html>
