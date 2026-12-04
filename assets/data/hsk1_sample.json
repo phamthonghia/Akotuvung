@@ -1,0 +1,52 @@
+[
+  {
+    "id": "hsk1-001",
+    "hanzi": "你好",
+    "pinyin": "nǐ hǎo",
+    "meaning_vi": "xin chào",
+    "pos": "thán từ",
+    "example_hanzi": "你好！请问你是哪国人？",
+    "example_pinyin": "Nǐ hǎo! Qǐngwèn nǐ shì nǎ guó rén?",
+    "example_vi": "Xin chào! Cho hỏi bạn là người nước nào?"
+  },
+  {
+    "id": "hsk1-002",
+    "hanzi": "谢谢",
+    "pinyin": "xiè xie",
+    "meaning_vi": "cảm ơn",
+    "pos": "động từ",
+    "example_hanzi": "谢谢你的帮助。",
+    "example_pinyin": "Xièxie nǐ de bāngzhù.",
+    "example_vi": "Cảm ơn sự giúp đỡ của bạn."
+  },
+  {
+    "id": "hsk1-003",
+    "hanzi": "再见",
+    "pinyin": "zài jiàn",
+    "meaning_vi": "tạm biệt",
+    "pos": "động từ",
+    "example_hanzi": "明天见，再见！",
+    "example_pinyin": "Míngtiān jiàn, zàijiàn!",
+    "example_vi": "Mai gặp lại, tạm biệt!"
+  },
+  {
+    "id": "hsk1-004",
+    "hanzi": "学习",
+    "pinyin": "xué xí",
+    "meaning_vi": "học tập",
+    "pos": "động từ",
+    "example_hanzi": "我每天学习汉语。",
+    "example_pinyin": "Wǒ měitiān xuéxí Hànyǔ.",
+    "example_vi": "Mỗi ngày tôi đều học tiếng Trung."
+  },
+  {
+    "id": "hsk1-005",
+    "hanzi": "中国",
+    "pinyin": "Zhōng guó",
+    "meaning_vi": "Trung Quốc",
+    "pos": "danh từ",
+    "example_hanzi": "我想去中国旅游。",
+    "example_pinyin": "Wǒ xiǎng qù Zhōngguó lǚyóu.",
+    "example_vi": "Tôi muốn đi du lịch Trung Quốc."
+  }
+]
